@@ -1,28 +1,40 @@
-run:
-  timeout: 5m
-
-issues:
-  exclude-rules:
-    - path: \.pb\.go$
-      linters:
-        - all
-
+version: "2"
 linters:
   enable:
     - asciicheck
     - bodyclose
     - depguard
-    - gci
     - gocritic
-    - gofmt
-    - gofumpt
-    - goimports
-    - govet
-    - ineffassign
     - misspell
     - unconvert
     - whitespace
   disable:
     - errcheck
-    - gosimple
     - nilerr
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    rules:
+      - linters:
+          - all
+        path: \.pb\.go$
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+formatters:
+  enable:
+    - gci
+    - gofmt
+    - gofumpt
+    - goimports
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
